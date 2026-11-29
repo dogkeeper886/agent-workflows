@@ -112,5 +112,3 @@ person can review.
   the next agent follows it.
 - `design-visual-flow` layers a visual's facts from a glance to detail and folds what is
   fine into counts, so the glance shows you only the problems.
-- `remove-stale-files` deletes what earlier versions of this plugin left behind, so an
-  old file stops answering the next agent.
