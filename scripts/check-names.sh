@@ -26,14 +26,11 @@
 #      only the prefixes gen|review|reviewing|reporting|ship|setup|doc, so it
 #      was blind to open-pr, land-pr, do-task, take-issue, file-issue and
 #      plan-work — six of the fourteen skills it was meant to protect.
-#
-# The two remove lists are exempt. Naming retired units is their job.
 
 set -eu
 
 ROOT=$(git rev-parse --show-toplevel)
 SKILLS="$ROOT/plugins/agent-workflows/skills"
-EXEMPT="$SKILLS/remove-stale-files"
 
 # Unit-shaped, not a unit. Add a line here rather than widening the regex.
 NOT_A_UNIT="
@@ -67,7 +64,6 @@ VALID=$(
 grep -rnHoIP '(?<=[/`:])[a-z][a-z0-9]*(?:-[a-z0-9]+)+(?![a-z0-9./-])' $TARGETS 2>/dev/null \
 | awk -F: '{ printf "%s:%s\t%s\n", $1, $2, substr($0, length($1) + length($2) + 3) }' \
 | while IFS="$(printf '\t')" read -r loc name; do
-    case "$loc" in "$EXEMPT"*) continue ;; esac
     printf '%s\n' "$VALID" | grep -qx "$name" && continue
     printf '%s\n' "$NOT_A_UNIT" | grep -q "^$name  " && continue
     printf '%s  ->  %s\n' "${loc#"$ROOT"/}" "$name (no such skill)"
