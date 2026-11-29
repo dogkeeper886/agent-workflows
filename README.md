@@ -107,6 +107,9 @@ person can review.
   from the first paragraph why to upgrade.
 - `outline-test-cases` draws the user's session from a repo's code as a decision tree and
   writes its suites and case names, so you review what to test before any script exists.
+- `audit-docs` maps each Markdown and config file's purpose and what makes it stale or
+  drift, then audits each against the repo, so you update or delete a stale file before
+  the next agent follows it.
 - `design-visual-flow` layers a visual's facts from a glance to detail and folds what is
   fine into counts, so the glance shows you only the problems.
 - `remove-stale-files` deletes what earlier versions of this plugin left behind, so an
