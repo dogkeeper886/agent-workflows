@@ -46,17 +46,29 @@ def day(ts):
 
 
 def heading(text):
+    """The file's "# " title, or None when it has none."""
     lines = text.splitlines()
     if lines and lines[0] == "---":  # skip frontmatter
         end = next((i for i, l in enumerate(lines[1:], 1) if l == "---"), 0)
         lines = lines[end + 1:]
-    first = next((l[2:].strip() for l in lines if l.startswith("# ")), None)
-    return first or next((l.strip() for l in lines if l.strip()), "(empty)")
+    return next((l[2:].strip() for l in lines if l.startswith("# ")), None)
 
 
 def checkboxes(text):
     return (len(re.findall(r"^\s*[-*] \[ \]", text, re.M)),
             len(re.findall(r"^\s*[-*] \[[xX]\]", text, re.M)))
+
+
+def resolve(root, doc, r):
+    """The file r names when doc names it, from the repo root and then from doc's folder.
+
+    Returns (inside, path): inside is False when r points outside the repo, and path
+    is the repo path of the file, or None when no such file exists.
+    """
+    paths = [os.path.normpath(os.path.join(root, base, r)) for base in ("", os.path.dirname(doc))]
+    paths = [p for p in paths if p == root or p.startswith(root + os.sep)]
+    hit = next((p for p in paths if os.path.exists(p)), None)
+    return bool(paths), hit and os.path.relpath(hit, root)
 
 
 def refs(root, doc, text):
@@ -66,14 +78,19 @@ def refs(root, doc, text):
         r = (m.group(1) or m.group(2)).rstrip(".,:;")
         if not r or "://" in r or r[0] in "~$-<" or not PATHLIKE.search(r):
             continue
-        for base in (root, os.path.join(root, os.path.dirname(doc))):
-            p = os.path.normpath(os.path.join(base, r))
-            if os.path.exists(p):
-                found[r] = os.path.relpath(p, root)
-                break
-        else:
-            found[r] = None
+        inside, path = resolve(root, doc, r)
+        if inside:  # a reference outside the repo, such as / or /etc/hosts, names none of its files
+            found[r] = path
     return found
+
+
+def named_by(root, doc):
+    """Each other file that holds a path, whole, that resolves to doc."""
+    name = os.path.basename(doc)
+    token = re.compile(r"(?<![\w./-])[\w./-]*?" + re.escape(name) + r"(?![\w/-]|\.\w)")
+    files = git(root, "grep", "-l", "-F", "--untracked", "-e", name, "--", ".", ":!*.jsonl", ":!" + MAP)
+    return [f for f in files.splitlines() if f != doc
+            and any(resolve(root, f, m.group(0))[1] == doc for m in token.finditer(read(root, f)))]
 
 
 def list_lines(key, values, pad):
@@ -168,11 +185,13 @@ def draft(root, doc, fields):
     """A new entry for doc, in the template's order, with what the script can fill."""
     text = read(root, doc)
     open_items, done_items = checkboxes(text)
+    # A .conf file's first comment gives options, not the file's purpose, so it starts unfilled,
+    # and so does a .md file with no "# " title.
+    title = heading(text) if doc.endswith(".md") else None
     lines = [f"- path: {doc}"]
     for key, is_list, placeholder in fields:
-        # A .conf file's first comment gives options, not the file's purpose, so it starts unfilled.
-        if key == PURPOSE and doc.endswith(".md"):
-            lines.append(f"  - {key}: {heading(text)}")
+        if key == PURPOSE and title:
+            lines.append(f"  - {key}: {title}")
         elif key == STALE and open_items + done_items:
             lines.append(f"  - {key}: all its checkboxes are checked")
         elif key == DRIFTS:
@@ -196,8 +215,6 @@ def live_checks(root, doc, entry, tracked):
         state, since = "untracked", mtime
     open_items, done_items = checkboxes(text)
     drifts = entry.get(DRIFTS) if isinstance(entry.get(DRIFTS), list) else []
-    named_by = [f for f in git(root, "grep", "-l", "-F", "--untracked", "-e", doc,
-                               "--", ".", ":!*.jsonl", ":!" + MAP).splitlines() if f != doc]
     lines = [f"  - path: {doc}", f"    - git: {state}", f"    - last change: {day(since)}",
              f"    - open checkboxes: {f'{open_items} of {open_items + done_items}' if open_items + done_items else 'none'}"]
     lines += list_lines("drift files changed since this doc",
@@ -205,7 +222,7 @@ def live_checks(root, doc, entry, tracked):
                          and (last_commit_time(root, p) or 0) > since], "    ")
     lines += list_lines("drift files missing", [p for p in drifts if not os.path.exists(os.path.join(root, p))], "    ")
     lines += list_lines("named but missing", sorted(r for r, p in refs(root, doc, text).items() if not p), "    ")
-    lines += list_lines("named by", named_by, "    ")
+    lines += list_lines("named by", named_by(root, doc), "    ")
     return lines
 
 
