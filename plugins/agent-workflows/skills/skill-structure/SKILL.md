@@ -14,3 +14,4 @@ Skill structure:
 3. The instruction area holds only a header and a list.
 4. The header holds the skill's purpose.
 5. The list holds the steps, one action per step.
+6. Advise the `skill-name` skill next, which names the skill's folder.

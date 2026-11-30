@@ -112,3 +112,5 @@ person can review.
   the next agent follows it.
 - `design-visual-flow` layers a visual's facts from a glance to detail and folds what is
   fine into counts, so the glance shows you only the problems.
+- `skill-name` names a skill by its target, then its verb, so you find a skill by what it
+  works on in a sorted list.
