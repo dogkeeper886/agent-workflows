@@ -26,7 +26,7 @@
   <text x="650" y="92" text-anchor="middle" font-size="14" fill="#1f2937">the logic wrongly</text>
 
   <rect x="830" y="50" width="220" height="56" rx="8" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5"/>
-  <text x="940" y="74" text-anchor="middle" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2937">reviewing-script-comments</text>
+  <text x="940" y="74" text-anchor="middle" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2937">comment-marker-review</text>
   <text x="940" y="93" text-anchor="middle" font-size="12" fill="#374151">comments as options or range</text>
 
   <rect x="1090" y="50" width="190" height="56" rx="8" fill="#e6f4ea" stroke="#188038" stroke-width="1.5"/>
@@ -41,7 +41,7 @@
   <text x="650" y="267" text-anchor="middle" font-size="14" fill="#1f2937">the drift grows</text>
 
   <rect x="830" y="234" width="220" height="56" rx="8" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5"/>
-  <text x="940" y="258" text-anchor="middle" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2937">skill-structure</text>
+  <text x="940" y="258" text-anchor="middle" font-size="13" font-family="Menlo, Consolas, monospace" fill="#1f2937">skill-schema-apply</text>
   <text x="940" y="277" text-anchor="middle" font-size="12" fill="#374151">one description, a list of steps</text>
 
   <rect x="1090" y="234" width="190" height="56" rx="8" fill="#e6f4ea" stroke="#188038" stroke-width="1.5"/>
