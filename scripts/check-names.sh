@@ -13,7 +13,7 @@
 # THE RULE, in three parts, because a regex alone cannot carry it:
 #
 #   1. A citation is a hyphenated lowercase token written in backticks or after
-#      a slash — `land-pr` or /land-pr — and not followed by a dot or a slash,
+#      a slash — `git-pr-merge` or /git-pr-merge — and not followed by a dot or a slash,
 #      which would make it a filename or a path rather than a name.
 #
 #   2. It resolves if a directory of that name exists under skills/, or it is
@@ -59,7 +59,7 @@ VALID=$(
 )
 
 # -H so a single-file target still prints its path; -P for the lookaround that
-# keeps `/agent-workflows:file-issue` from swallowing the skill half.
+# keeps `/agent-workflows:git-issue-file` from swallowing the skill half.
 # shellcheck disable=SC2086
 grep -rnHoIP '(?<=[/`:])[a-z][a-z0-9]*(?:-[a-z0-9]+)+(?![a-z0-9./-])' $TARGETS 2>/dev/null \
 | awk -F: '{ printf "%s:%s\t%s\n", $1, $2, substr($0, length($1) + length($2) + 3) }' \
