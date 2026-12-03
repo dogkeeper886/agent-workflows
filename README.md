@@ -90,8 +90,9 @@ person can review.
   once.
 - `visual-hierarchy-review` makes a document's point stand out and stand alone, so you find
   it at a glance.
-- `sentence-review` marks each sentence's subject, action, bloat, negatives and hidden
-  actions, then rewrites them, so you see why each sentence changed.
+- `sentence-review` marks each sentence's subject, action, bloat, negatives, hidden
+  actions, order and unstated links, rewrites them and checks each rewrite against the
+  input, so you see why each sentence changed.
 - `diagram-svg-draw` draws each section past 111 words about a process, a structure
   or relationships as an SVG, and links its PNG under the section's first paragraph, so
   you see the shape before you read the words.
