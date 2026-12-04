@@ -58,10 +58,12 @@ deletes the branch.
 
 `request-lead` holds your request and the verdicts in the session you talk to, and it
 edits no code and runs no product, so its goal stays clear of build and test output.
-Its `task-delegate` skill splits an issue into tasks, each with a bar, hands each task to
-a fresh agent that works it with `git-issue-work`, checks each proof against its bar and
-posts each verdict on the issue; only you loosen a bar. The lead alone publishes, at the
-stops `request-align` sets. Start a session as the lead:
+Its `task-delegate` skill splits an issue into tasks, each with a bar, and hands each task
+to a fresh `task-worker` agent that works it with `git-issue-work` and publishes nothing. A
+fresh `change-verifier` agent re-checks each proof against its bar with `change-verify`,
+without the worker's reasoning, and the lead posts each verdict on the issue; only you
+loosen a bar. The lead alone publishes, at the stops `request-align` sets. Start a session
+as the lead:
 
     claude --agent request-lead
 
