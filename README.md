@@ -54,6 +54,20 @@ deletes the branch.
 
     /agent-workflows:git-pr-merge 43
 
+## The lead agent
+
+`request-lead` holds your request and the verdicts in the session you talk to, and it
+edits no code and runs no product, so its goal stays clear of build and test output.
+Its `task-delegate` skill splits an issue into tasks, each with a bar, hands each task to
+a fresh agent that works it with `git-issue-work`, checks each proof against its bar and
+posts each verdict on the issue; only you loosen a bar. The lead alone publishes, at the
+stops `request-align` sets. Start a session as the lead:
+
+    claude --agent request-lead
+
+or start every session in a repo as the lead with `"agent": "request-lead"` in the repo's
+`.claude/settings.json`.
+
 ## Install
 
 The plugin installs from this repository, which is its own marketplace:
