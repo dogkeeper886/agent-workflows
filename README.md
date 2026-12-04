@@ -21,30 +21,34 @@ branch, so the history stays clean.
 ### git-issue-file
 
 `git-issue-file` turns a request into an issue whose body is one SCQA intro, rewritten with
-`sentence-rewrite`. It copies the session log, secrets masked, into the repo's git-ignored
-`.sessions/` and names the copy in an issue comment, so the next agent on this machine reads
-the reasoning behind the request. When an action on the log is blocked, it skips the log for
-a task that finishes in this session, and tells you when the task needs another session.
+`sentence-rewrite`, and shows it to you before it posts. It copies the session log, secrets
+masked, into the repo's git-ignored `.sessions/` and names the copy in an issue comment, so
+the next agent on this machine reads the reasoning behind the request. When an action on the
+log is blocked, it skips the log for a task that finishes in this session, and tells you
+when the task needs another session.
 
     /agent-workflows:git-issue-file the parser drops trailing commas
 
 ### git-issue-work
 
 `git-issue-work` reads the issue, its comments and its session log whole, then does the
-work and reports the outcome.
+work without stopping, proves each change on the real artifact and reports the outcome. It
+stops only to comment when its understanding of the request shifts, and before an action
+meant to change something outside the repo's folder.
 
     /agent-workflows:git-issue-work 42
 
 ### git-pr-open
 
 `git-pr-open` reviews the work against what the issue asked. A failed review stops it with a
-report; a passed review commits, pushes and opens the pull request with an SCQA intro.
+report; a passed review shows you the SCQA intro and its proof, then commits, pushes and
+opens the pull request on your yes.
 
     /agent-workflows:git-pr-open
 
 ### git-pr-merge
 
-`git-pr-merge` asks whether you reviewed and tested the pull request at its head commit, and
+`git-pr-merge` shows you the pull request's head commit and its proof against the issue, and
 merges that commit only on your yes. It then confirms the merge, closes the issue and
 deletes the branch.
 
@@ -81,6 +85,9 @@ person can review.
 
 - `response-revise` opens every report with the verdict and ends it with one next
   step, so you know what to do from the first line.
+- `request-align` lines up your request, the agent's understanding and the result before
+  each issue, comment, pull request and merge, so you catch a misreading before it is
+  published.
 - `diagram-ascii-draw` redraws the previous response as ASCII diagrams, so you see a
   branch, a loop or a blocked step at a glance.
 
