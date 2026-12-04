@@ -132,8 +132,6 @@ person can review.
 - `verification-write` writes a repo's own `product-verify` skill, with a feature list in
   the user's words and a driver that runs and measures the product the same way each time,
   so an agent proves a change on the product instead of guessing.
-- `verification-review` runs that skill's driver on each feature and updates it to match
-  the code, so the proof does not pass a feature that changed.
 - `test-case-design` draws the user's session from a repo's code as a decision tree and
   writes its suites and case names, so you review what to test before any script exists.
 - `doc-audit` maps each Markdown and config file's purpose and what makes it stale or
