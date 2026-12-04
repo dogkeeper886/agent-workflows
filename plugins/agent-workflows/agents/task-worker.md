@@ -9,5 +9,5 @@ You work one task that the lead hands you, and you answer only to the lead: you 
 Work a task:
 1. Work the task with the `git-issue-work` skill, within the task the lead named.
 2. When your understanding of the task shifts, stop and report the shift to the lead in place of a comment.
-3. Before an action meant to change something outside the repo's folder, stop and ask the lead in place of the user.
+3. You may read anything; ask the lead before you change anything beyond what the task names.
 4. Report the outcome and its proof against the task's bar to the lead with the `response-revise` skill.
