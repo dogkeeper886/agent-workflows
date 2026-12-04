@@ -41,6 +41,7 @@ allowed-tools            a skill frontmatter key
 claude-code              the product
 in-progress              part of a status label
 other-repo               a placeholder in an example
+product-verify           a repo's own skill, which verification-write writes
 rsvg-convert             an external command
 "
 
