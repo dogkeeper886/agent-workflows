@@ -16,9 +16,10 @@
 #      a slash — `git-pr-merge` or /git-pr-merge — and not followed by a dot or a slash,
 #      which would make it a filename or a path rather than a name.
 #
-#   2. It resolves if a directory of that name exists under skills/, or it is
-#      the name of a plugin in the marketplace. Both sets are read from the
-#      tree, so this script does not go stale when a skill is added or renamed.
+#   2. It resolves if a directory of that name exists under skills/, a file of
+#      that name exists under agents/, or it is the name of a plugin in the
+#      marketplace. All three sets are read from the tree, so this script does
+#      not go stale when a skill or an agent is added or renamed.
 #
 #   3. Anything else that is unit-shaped and is not a unit is listed in
 #      NOT_A_UNIT below, one line each, with the reason. A list you can read
@@ -52,9 +53,10 @@ fi
 HITS=$(mktemp)
 trap 'rm -f "$HITS"' EXIT
 
-# Names that resolve: a skill directory, or a plugin in the marketplace.
+# Names that resolve: a skill directory, an agent file, or a plugin in the marketplace.
 VALID=$(
   ls "$SKILLS"
+  ls "$ROOT/plugins/agent-workflows/agents" | sed 's/\.md$//'
   sed -n 's/.*"name": "\([a-z0-9-]*\)".*/\1/p' "$ROOT/.claude-plugin/marketplace.json"
 )
 
