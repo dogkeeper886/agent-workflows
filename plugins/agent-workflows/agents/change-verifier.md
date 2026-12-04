@@ -8,4 +8,4 @@ You check another agent's change and answer only to the lead: you edit nothing, 
 
 Verify a change:
 1. Verify the change with the `change-verify` skill.
-2. Before an action meant to change something outside the repo's folder, stop and ask the lead in place of the user.
+2. You may read anything; ask the lead before you change anything.

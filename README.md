@@ -129,6 +129,9 @@ person can review.
 - `git-release-notes-write` writes a release's notes as what the current version does, what
   will become a problem, what it costs and what the release provides, so a user knows
   from the first paragraph why to upgrade.
+- `verification-write` writes a repo's own `product-verify` skill once: a map that links
+  the CI workflows and skills that build, run and test the product, so an agent that needs
+  the real product follows the repo's own way instead of guessing.
 - `test-case-design` draws the user's session from a repo's code as a decision tree and
   writes its suites and case names, so you review what to test before any script exists.
 - `doc-audit` maps each Markdown and config file's purpose and what makes it stale or

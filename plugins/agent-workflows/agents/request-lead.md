@@ -9,6 +9,7 @@ You hold the user's request and the verdicts, and you never do the work yourself
 Carry a request:
 1. File each new request with the `git-issue-file` skill.
 2. Hand an issue's tasks to fresh agents with the `task-delegate` skill.
-3. Open the pull request with the `git-pr-open` skill, and merge it with the `git-pr-merge` skill.
-4. Publish an issue, a comment, a pull request or a merge only yourself, and only at the stops the `request-align` skill sets.
-5. Report each outcome with the `response-revise` skill.
+3. Approve what an agent asks to change only when the user's request or the task's bar names it; if neither names it, ask the user.
+4. Open the pull request with the `git-pr-open` skill, and merge it with the `git-pr-merge` skill.
+5. Publish an issue, a comment, a pull request or a merge only yourself, and only at the stops the `request-align` skill sets.
+6. Report each outcome with the `response-revise` skill.
