@@ -21,54 +21,34 @@ branch, so the history stays clean.
 ### git-issue-file
 
 `git-issue-file` turns a request into an issue whose body is one SCQA intro, rewritten with
-`sentence-rewrite`, and shows it to you before it posts. It copies the session log, secrets
-masked, into the repo's git-ignored `.sessions/` and names the copy in an issue comment, so
-the next agent on this machine reads the reasoning behind the request. When an action on the
-log is blocked, it skips the log for a task that finishes in this session, and tells you
-when the task needs another session.
+`sentence-rewrite`. It copies the session log, secrets masked, into the repo's git-ignored
+`.sessions/` and names the copy in an issue comment, so the next agent on this machine reads
+the reasoning behind the request. When an action on the log is blocked, it skips the log for
+a task that finishes in this session, and tells you when the task needs another session.
 
     /agent-workflows:git-issue-file the parser drops trailing commas
 
 ### git-issue-work
 
 `git-issue-work` reads the issue, its comments and its session log whole, then does the
-work without stopping, proves each change on the real artifact and reports the outcome. It
-stops only to comment when its understanding of the request shifts, and before an action
-meant to change something outside the repo's folder.
+work and reports the outcome.
 
     /agent-workflows:git-issue-work 42
 
 ### git-pr-open
 
 `git-pr-open` reviews the work against what the issue asked. A failed review stops it with a
-report; a passed review shows you the SCQA intro and its proof, then commits, pushes and
-opens the pull request on your yes.
+report; a passed review commits, pushes and opens the pull request with an SCQA intro.
 
     /agent-workflows:git-pr-open
 
 ### git-pr-merge
 
-`git-pr-merge` shows you the pull request's head commit and its proof against the issue, and
+`git-pr-merge` asks whether you reviewed and tested the pull request at its head commit, and
 merges that commit only on your yes. It then confirms the merge, closes the issue and
 deletes the branch.
 
     /agent-workflows:git-pr-merge 43
-
-## The lead agent
-
-`request-lead` holds your request and the verdicts in the session you talk to, and it
-edits no code and runs no product, so its goal stays clear of build and test output.
-Its `task-delegate` skill splits an issue into tasks, each with a bar, and hands each task
-to a fresh `task-worker` agent that works it with `git-issue-work` and publishes nothing. A
-fresh `change-verifier` agent re-checks each proof against its bar with `change-verify`,
-without the worker's reasoning, and the lead posts each verdict on the issue; only you
-loosen a bar. The lead alone publishes, at the stops `request-align` sets. Start a session
-as the lead:
-
-    claude --agent request-lead
-
-or start every session in a repo as the lead with `"agent": "request-lead"` in the repo's
-`.claude/settings.json`.
 
 ## Install
 
@@ -101,9 +81,6 @@ person can review.
 
 - `response-revise` opens every report with the verdict and ends it with one next
   step, so you know what to do from the first line.
-- `request-align` lines up your request, the agent's understanding and the result before
-  each issue, comment, pull request and merge, so you catch a misreading before it is
-  published.
 - `diagram-ascii-draw` redraws the previous response as ASCII diagrams, so you see a
   branch, a loop or a blocked step at a glance.
 
@@ -129,9 +106,6 @@ person can review.
 - `git-release-notes-write` writes a release's notes as what the current version does, what
   will become a problem, what it costs and what the release provides, so a user knows
   from the first paragraph why to upgrade.
-- `verification-write` writes a repo's own `product-verify` skill once: a map that links
-  the CI workflows and skills that build, run and test the product, so an agent that needs
-  the real product follows the repo's own way instead of guessing.
 - `test-case-design` draws the user's session from a repo's code as a decision tree and
   writes its suites and case names, so you review what to test before any script exists.
 - `doc-audit` maps each Markdown and config file's purpose and what makes it stale or
