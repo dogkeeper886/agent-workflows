@@ -1,4 +1,5 @@
 ---
+name: git-issue-work
 description: >-
   An agent works an issue by its own ideas. The agent starts before it reads
   the issue whole. The work reaches review in a state the reviewer has to

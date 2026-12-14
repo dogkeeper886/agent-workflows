@@ -1,4 +1,5 @@
 ---
+name: diagram-ascii-draw
 description: >-
   An agent answers a question about a sequence, a dependency or a flow. The
   agent writes each part as a sentence, in the order it thought of them. A

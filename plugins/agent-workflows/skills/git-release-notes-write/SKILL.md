@@ -1,4 +1,5 @@
 ---
+name: git-release-notes-write
 description: >-
   An agent writes release notes by its own ideas. The agent lists what
   changed, pull request by pull request, or leaves only the downloads. The

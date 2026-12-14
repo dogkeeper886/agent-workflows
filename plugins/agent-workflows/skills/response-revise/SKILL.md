@@ -1,4 +1,5 @@
 ---
+name: response-revise
 description: >-
   An agent reports work by its own ideas. The agent narrates progress,
   findings and reasoning before it gives the verdict. The narration buries the

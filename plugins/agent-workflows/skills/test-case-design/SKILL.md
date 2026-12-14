@@ -1,4 +1,5 @@
 ---
+name: test-case-design
 description: >-
   An agent writes a repo's test scripts from its code. A code change breaks a
   script, and the agent fixes the script to pass on the new code. The fixed

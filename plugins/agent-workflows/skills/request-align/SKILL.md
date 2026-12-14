@@ -1,4 +1,5 @@
 ---
+name: request-align
 description: >-
   An agent publishes an issue, a comment, a pull request or a merge by its own
   ideas. The agent publishes what it understood, and its understanding drifts

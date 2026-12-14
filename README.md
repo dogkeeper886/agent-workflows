@@ -1,6 +1,6 @@
 # agent-workflows
 
-An agent carries a request from a Claude Code session to a merged pull request.
+An agent carries a request from an Antigravity session to a merged pull request.
 The agent works by its own ideas: it rewrites the request in its own words, grades its
 own work done and reads *"merge it"* as approval. The merged work drifts from the
 request, and its reasoning stays behind in the session log. This plugin carries the
@@ -52,10 +52,9 @@ deletes the branch.
 
 ## Install
 
-The plugin installs from this repository, which is its own marketplace:
+Install the native Antigravity plugin from a local clone of this branch:
 
-    /plugin marketplace add dogkeeper886/agent-workflows
-    /plugin install agent-workflows@agent-workflows
+    agy plugin install ./plugins/agent-workflows
 
 The plugin needs `gh` or `glab`, installed and authenticated, for every step that
 touches an issue or a pull request.

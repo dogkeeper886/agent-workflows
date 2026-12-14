@@ -1,4 +1,5 @@
 ---
+name: doc-audit
 description: >-
   A repo's Markdown and config files each serve a purpose: a plan carries a
   task, a README describes the product, and a config file sets the values a

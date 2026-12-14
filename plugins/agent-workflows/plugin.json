@@ -1,6 +1,6 @@
 {
-  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "agent-workflows",
+  "version": "4.0.0",
   "description": "Carries one piece of work from a remark in a session to merged: file the issue, do the work, review it and open the pull request, merge it. Needs `gh` or `glab`, authenticated.",
   "author": {
     "name": "dogkeeper886"

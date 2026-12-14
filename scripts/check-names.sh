@@ -5,7 +5,7 @@
 # README, and each one reads correctly on its own, so nothing catches them by
 # eye. This does.
 #
-# Usage:  scripts/check-names.sh            # the plugin, the README, CLAUDE.md
+# Usage:  scripts/check-names.sh            # the plugin, the README, AGENTS.md
 #         scripts/check-names.sh <path>     # one file or directory
 #
 # Exit 0 = clean, 1 = at least one citation that does not resolve.
@@ -46,7 +46,7 @@ rsvg-convert             an external command
 if [ $# -gt 0 ]; then
   TARGETS="$1"
 else
-  TARGETS="$ROOT/plugins $ROOT/.claude-plugin $ROOT/README.md $ROOT/CLAUDE.md"
+  TARGETS="$ROOT/plugins $ROOT/.claude-plugin $ROOT/README.md $ROOT/AGENTS.md"
 fi
 
 HITS=$(mktemp)
