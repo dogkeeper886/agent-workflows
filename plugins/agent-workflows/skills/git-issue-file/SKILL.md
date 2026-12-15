@@ -1,4 +1,5 @@
 ---
+name: git-issue-file
 description: >-
   An agent files an issue by its own ideas. The agent rewrites each request
   in its own words. The rewritten request shifts the intent before anyone
@@ -14,7 +15,7 @@ File an issue:
 3. Align the step 2 result with the user with the `request-align` skill before you create the issue.
 4. Ensure the created issue holds only one section, the step 2 result.
 5. Ensure the repo's `.gitignore` holds `.sessions/`.
-6. Copy the session log, `~/.claude/projects/*/$CLAUDE_CODE_SESSION_ID.jsonl`, to the repo's `.sessions/`.
+6. Copy the session log, `$ANTIGRAVITY_APP_DATA_DIR/brain/$ANTIGRAVITY_CONVERSATION_ID/.system_generated/logs/transcript.jsonl`, to `.sessions/$ANTIGRAVITY_CONVERSATION_ID.jsonl`.
 7. Mask each value in the copy that grants access or identifies a person, a device or a private network.
 8. Name the copy's path in an issue comment.
 9. When an action on the log is blocked and the task can finish in the current session, skip the log.

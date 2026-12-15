@@ -1,4 +1,5 @@
 ---
+name: visual-flow-design
 description: >-
   Human attention is limited, so a reader wants the problem first. An agent
   designs a visual by its own ideas: it puts every fact on one screen, shows

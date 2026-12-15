@@ -1,4 +1,5 @@
 ---
+name: visual-hierarchy-review
 description: >-
   An agent reviews how a document looks by its own ideas. The agent formats
   section by section, adding bold and headings where each seems needed. Even

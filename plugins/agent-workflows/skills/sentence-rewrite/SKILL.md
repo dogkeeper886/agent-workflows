@@ -1,4 +1,5 @@
 ---
+name: sentence-rewrite
 description: >-
   An agent rewrites a document's phrasing by its own ideas. The agent reads past
   filler, buried central characters, hidden actions and unstated links, or

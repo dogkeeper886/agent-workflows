@@ -1,4 +1,5 @@
 ---
+name: readme-write
 description: >-
   An agent writes a README by its own ideas. The agent copies the existing
   docs and fills the sections README convention lists. The copied claims are

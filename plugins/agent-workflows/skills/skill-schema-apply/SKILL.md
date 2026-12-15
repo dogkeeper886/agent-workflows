@@ -1,4 +1,5 @@
 ---
+name: skill-schema-apply
 description: >-
   An agent writes a skill by its own ideas. The agent fills a name, a
   description, a when-to-use and instructions section by section. The words
@@ -9,7 +10,7 @@ description: >-
 ---
 
 Apply the skill schema:
-1. The description is the only frontmatter field.
+1. Only `name` and `description` are frontmatter fields.
 2. The description is an SCQA opening structure: {context the reader already agrees with}. {the change that disrupts it}. {the issue it raises, stated or as its consequence}. {what resolves it}.
 3. The instruction area holds only a header and a list.
 4. The header holds the skill's purpose.

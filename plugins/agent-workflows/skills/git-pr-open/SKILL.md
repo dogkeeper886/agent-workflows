@@ -1,4 +1,5 @@
 ---
+name: git-pr-open
 description: >-
   An agent opens a pull request by its own ideas. The agent that wrote the
   work grades it done. The self-graded work hides the gap between what was

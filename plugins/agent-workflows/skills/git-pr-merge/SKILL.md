@@ -1,4 +1,5 @@
 ---
+name: git-pr-merge
 description: >-
   An agent merges a pull request by its own ideas. The agent reads "merge it"
   as the approval. The assumed approval lets commits land that no person

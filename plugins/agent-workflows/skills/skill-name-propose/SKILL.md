@@ -1,4 +1,5 @@
 ---
+name: skill-name-propose
 description: >-
   A person finds a skill by its name, in one flat list sorted by first word.
   An agent names a skill by its own ideas: it takes the target from a folder,

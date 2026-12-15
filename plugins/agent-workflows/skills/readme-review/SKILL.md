@@ -1,4 +1,5 @@
 ---
+name: readme-review
 description: >-
   An agent reviews a README by its own ideas. The agent checks the README's
   claims line by line against its sibling docs. The code moves on, and the

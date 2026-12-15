@@ -1,4 +1,5 @@
 ---
+name: sentence-review
 description: >-
   An agent fixes a text's phrasing by its own ideas. The agent hands back only
   the rewrite. The rewrite hides which subject, action, filler, negative,

@@ -1,4 +1,5 @@
 ---
+name: diagram-svg-draw
 description: >-
   An agent writes a document's processes, structures and relationships as
   sentences. A section past 111 words outgrows its reader: users read about
