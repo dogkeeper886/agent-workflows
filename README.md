@@ -21,10 +21,11 @@ branch, so the history stays clean.
 ### git-issue-file
 
 `git-issue-file` turns a request into an issue whose body is one SCQA intro, rewritten with
-`sentence-rewrite`. It copies the session log, secrets masked, into the repo's git-ignored
-`.sessions/` and names the copy in an issue comment, so the next agent on this machine reads
-the reasoning behind the request. When an action on the log is blocked, it skips the log for
-a task that finishes in this session, and tells you when the task needs another session.
+`sentence-rewrite` and aligned with `request-align` before it creates the issue. It copies the
+session log, secrets masked, into the repo's git-ignored `.sessions/` and names the copy in an
+issue comment, so the next agent on this machine reads the reasoning behind the request. When an
+action on the log is blocked, it skips the log for a task that finishes in this session, and
+tells you when the task needs another session.
 
     /agent-workflows:git-issue-file the parser drops trailing commas
 
@@ -38,21 +39,22 @@ work and reports the outcome.
 ### git-pr-open
 
 `git-pr-open` reviews the work against what the issue asked. A failed review stops it with a
-report; a passed review commits, pushes and opens the pull request with an SCQA intro.
+report; a passed review aligns the SCQA intro and each change's proof with `request-align`,
+then commits, pushes and opens the pull request.
 
     /agent-workflows:git-pr-open
 
 ### git-pr-merge
 
-`git-pr-merge` asks whether you reviewed and tested the pull request at its head commit, and
-merges that commit only on your yes. It then confirms the merge, closes the issue and
-deletes the branch.
+`git-pr-merge` asks whether you reviewed and tested the pull request at its head commit,
+aligns that commit and its proof against the issue with `request-align`, and merges that
+commit only on your yes. It then confirms the merge, closes the issue and deletes the branch.
 
     /agent-workflows:git-pr-merge 43
 
 ## Install
 
-Install the native Antigravity plugin from a local clone of this branch:
+Install the native Antigravity plugin from a local clone of this repository:
 
     agy plugin install ./plugins/agent-workflows
 
@@ -73,8 +75,8 @@ person can review.
 
 - `comment-marker-review` rewrites a config file's comments as each value's options
   or range, so you change a value without reading the program behind it.
-- `skill-schema-apply` keeps a skill to one description and a list of steps, so you review
-  it in one read.
+- `skill-schema-apply` keeps a skill to a name, one description and a list of steps, so you
+  review it in one read.
 
 ### Reporting
 
@@ -98,6 +100,8 @@ person can review.
 
 ### Other
 
+- `request-align` aligns your request, the agent's understanding, the proof and the exact
+  output before each publish, so nothing lands before you check it.
 - `readme-write` writes a README from the code with an SCQA opening, so a newcomer gets the
   point from the first paragraph.
 - `readme-review` checks a README against the code, so the README you ship matches what

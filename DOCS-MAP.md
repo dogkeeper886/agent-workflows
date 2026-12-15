@@ -1,0 +1,141 @@
+- path: AGENTS.md
+  - purpose: Behavioral guidelines loaded by Antigravity to reduce common LLM coding mistakes in this repo
+  - stale when: never
+  - drifts when these change: none
+- path: README.md
+  - purpose: Product overview, workflow guide, install instructions and skill catalog for agent-workflows
+  - stale when: never
+  - drifts when these change:
+    - plugins/agent-workflows/plugin.json
+    - plugins/agent-workflows/skills/git-issue-file/SKILL.md
+    - plugins/agent-workflows/skills/git-issue-work/SKILL.md
+    - plugins/agent-workflows/skills/git-pr-open/SKILL.md
+    - plugins/agent-workflows/skills/git-pr-merge/SKILL.md
+    - plugins/agent-workflows/skills/request-align/SKILL.md
+    - plugins/agent-workflows/skills/skill-schema-apply/SKILL.md
+    - docs/diagrams/png/against-drift.png
+    - docs/diagrams/png/the-four-skills.png
+- path: plugins/agent-workflows/skills/comment-marker-review/SKILL.md
+  - purpose: Skill that rewrites a config file's comments as each changeable value's options or range
+  - stale when: the comment-marker-review skill is removed from the plugin
+  - drifts when these change: none
+- path: plugins/agent-workflows/skills/diagram-ascii-draw/SKILL.md
+  - purpose: Skill that redraws the previous response as ASCII diagrams
+  - stale when: the diagram-ascii-draw skill is removed from the plugin
+  - drifts when these change:
+    - plugins/agent-workflows/skills/response-revise/SKILL.md
+- path: plugins/agent-workflows/skills/diagram-svg-draw/SKILL.md
+  - purpose: Skill that draws sections past 111 words about processes, structures or relationships as SVGs and PNGs
+  - stale when: the diagram-svg-draw skill is removed from the plugin
+  - drifts when these change: none
+- path: plugins/agent-workflows/skills/doc-audit/DOCS-MAP.template.md
+  - purpose: Template defining the entry schema and fields enforced by map-docs.py for DOCS-MAP.md
+  - stale when: map-docs.py stops reading DOCS-MAP.template.md
+  - drifts when these change:
+    - plugins/agent-workflows/skills/doc-audit/map-docs.py
+- path: plugins/agent-workflows/skills/doc-audit/SKILL.md
+  - purpose: Skill that maps and audits a repo's Markdown and .conf files using map-docs.py and check-conf.py
+  - stale when: the doc-audit skill is removed from the plugin
+  - drifts when these change:
+    - plugins/agent-workflows/skills/doc-audit/CONF.template
+    - plugins/agent-workflows/skills/doc-audit/DOCS-MAP.template.md
+    - plugins/agent-workflows/skills/doc-audit/check-conf.py
+    - plugins/agent-workflows/skills/doc-audit/map-docs.py
+    - plugins/agent-workflows/skills/comment-marker-review/SKILL.md
+    - plugins/agent-workflows/skills/response-revise/SKILL.md
+- path: plugins/agent-workflows/skills/git-issue-file/SKILL.md
+  - purpose: Skill that files an SCQA issue, aligns it with the user and copies the masked Antigravity session log to .sessions/
+  - stale when: the git-issue-file skill is removed from the plugin
+  - drifts when these change:
+    - plugins/agent-workflows/skills/request-align/SKILL.md
+    - plugins/agent-workflows/skills/sentence-rewrite/SKILL.md
+- path: plugins/agent-workflows/skills/git-issue-work/SKILL.md
+  - purpose: Skill that reads an issue, its comments and linked session log, executes the work and reports the outcome
+  - stale when: the git-issue-work skill is removed from the plugin
+  - drifts when these change:
+    - plugins/agent-workflows/skills/response-revise/SKILL.md
+- path: plugins/agent-workflows/skills/git-pr-merge/SKILL.md
+  - purpose: Skill that confirms user review and testing at the head commit, aligns proof, merges pinned to that commit and cleans up
+  - stale when: the git-pr-merge skill is removed from the plugin
+  - drifts when these change:
+    - plugins/agent-workflows/skills/request-align/SKILL.md
+    - plugins/agent-workflows/skills/response-revise/SKILL.md
+- path: plugins/agent-workflows/skills/git-pr-open/SKILL.md
+  - purpose: Skill that reviews branch work against its issue, drafts and aligns an SCQA pull request and opens it
+  - stale when: the git-pr-open skill is removed from the plugin
+  - drifts when these change:
+    - plugins/agent-workflows/skills/request-align/SKILL.md
+    - plugins/agent-workflows/skills/response-revise/SKILL.md
+    - plugins/agent-workflows/skills/sentence-rewrite/SKILL.md
+    - plugins/agent-workflows/skills/visual-hierarchy-review/SKILL.md
+- path: plugins/agent-workflows/skills/git-release-notes-write/SKILL.md
+  - purpose: Skill that writes SCQA release notes from changes since the previous tag and publishes on user approval
+  - stale when: the git-release-notes-write skill is removed from the plugin
+  - drifts when these change:
+    - plugins/agent-workflows/skills/response-revise/SKILL.md
+    - plugins/agent-workflows/skills/sentence-rewrite/SKILL.md
+    - plugins/agent-workflows/skills/visual-hierarchy-review/SKILL.md
+- path: plugins/agent-workflows/skills/readme-review/SKILL.md
+  - purpose: Skill that reviews a repo's README against its code and reports or revises drift
+  - stale when: the readme-review skill is removed from the plugin
+  - drifts when these change:
+    - plugins/agent-workflows/skills/diagram-svg-draw/SKILL.md
+    - plugins/agent-workflows/skills/response-revise/SKILL.md
+    - plugins/agent-workflows/skills/sentence-rewrite/SKILL.md
+    - plugins/agent-workflows/skills/visual-hierarchy-review/SKILL.md
+- path: plugins/agent-workflows/skills/readme-write/SKILL.md
+  - purpose: Skill that writes a repo's README from its code using an SCQA opening and diagrams
+  - stale when: the readme-write skill is removed from the plugin
+  - drifts when these change:
+    - plugins/agent-workflows/skills/diagram-svg-draw/SKILL.md
+    - plugins/agent-workflows/skills/response-revise/SKILL.md
+    - plugins/agent-workflows/skills/sentence-rewrite/SKILL.md
+    - plugins/agent-workflows/skills/visual-hierarchy-review/SKILL.md
+- path: plugins/agent-workflows/skills/request-align/SKILL.md
+  - purpose: Skill that aligns the user's request, agent understanding, proof and exact output before publishing
+  - stale when: the request-align skill is removed from the plugin
+  - drifts when these change: none
+- path: plugins/agent-workflows/skills/response-revise/SKILL.md
+  - purpose: Skill that structures reports with a leading verdict, findings, recommendation and one next step
+  - stale when: the response-revise skill is removed from the plugin
+  - drifts when these change: none
+- path: plugins/agent-workflows/skills/sentence-review/SKILL.md
+  - purpose: Skill that marks and rewrites sentence-level phrasing step by step and verifies claims against the input
+  - stale when: the sentence-review skill is removed from the plugin
+  - drifts when these change: none
+- path: plugins/agent-workflows/skills/sentence-rewrite/SKILL.md
+  - purpose: Skill that rewrites a document's phrasing for clarity while preserving claims and skipped blocks
+  - stale when: the sentence-rewrite skill is removed from the plugin
+  - drifts when these change: none
+- path: plugins/agent-workflows/skills/skill-name-propose/SKILL.md
+  - purpose: Skill that evaluates or proposes a target-verb name for a skill and renames it across citations
+  - stale when: the skill-name-propose skill is removed from the plugin
+  - drifts when these change: none
+- path: plugins/agent-workflows/skills/skill-schema-apply/SKILL.md
+  - purpose: Skill that enforces the frontmatter, SCQA description and step-list schema on SKILL.md files
+  - stale when: the skill-schema-apply skill is removed from the plugin
+  - drifts when these change:
+    - plugins/agent-workflows/skills/skill-name-propose/SKILL.md
+- path: plugins/agent-workflows/skills/test-case-design/SKILL.md
+  - purpose: Skill that turns a repo's code into a user-session decision tree and test suite design
+  - stale when: the test-case-design skill is removed from the plugin
+  - drifts when these change:
+    - plugins/agent-workflows/skills/test-case-design/decision-tree-template.md
+    - plugins/agent-workflows/skills/test-case-design/draw_decision_tree.py
+- path: plugins/agent-workflows/skills/test-case-design/decision-tree-template.md
+  - purpose: Template copied to test-cases/decision-tree.md by test-case-design and parsed by draw_decision_tree.py
+  - stale when: test-case-design and draw_decision_tree.py stop using this template
+  - drifts when these change:
+    - plugins/agent-workflows/skills/test-case-design/SKILL.md
+    - plugins/agent-workflows/skills/test-case-design/draw_decision_tree.py
+- path: plugins/agent-workflows/skills/visual-flow-design/SKILL.md
+  - purpose: Skill that layers UI visual facts across glance, hover, click and filter views before implementation
+  - stale when: the visual-flow-design skill is removed from the plugin
+  - drifts when these change:
+    - plugins/agent-workflows/skills/diagram-ascii-draw/SKILL.md
+    - plugins/agent-workflows/skills/diagram-svg-draw/SKILL.md
+- path: plugins/agent-workflows/skills/visual-hierarchy-review/SKILL.md
+  - purpose: Skill that reviews a document's visual hierarchy and reports findings with response-revise
+  - stale when: the visual-hierarchy-review skill is removed from the plugin
+  - drifts when these change:
+    - plugins/agent-workflows/skills/response-revise/SKILL.md
