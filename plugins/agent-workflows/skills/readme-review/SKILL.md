@@ -10,8 +10,8 @@ description: >-
 
 Review a README:
 1. Study the project from its code, build files and config, and read its existing docs only as claims to check.
-2. Write an SCQA opening structure for the project into a scratchpad file: {context the reader already agrees with}. {the change that disrupts it}. {the issue it raises, stated or as its consequence}. {what resolves it}.
-3. Compare the whole README with the scratchpad file.
+2. List each real use case, command, function and behavior from the code in a scratchpad file, along with an SCQA opening structure for the project: {context the reader already agrees with}. {the change that disrupts it}. {the issue it raises, stated or as its consequence}. {what resolves it}.
+3. Compare every claim and omission in the README against the scratchpad file.
 4. Stop and report with the `response-revise` skill when the drift is high.
 5. Save a revise evaluation in the scratchpad file when the drift is low.
 6. Review the words with the `sentence-rewrite` skill.
