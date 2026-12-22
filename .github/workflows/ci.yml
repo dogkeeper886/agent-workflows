@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      priority:
+        description: Fixture priority to run (core or all)
+        required: false
+        default: core
+        type: choice
+        options:
+          - core
+          - all
+      trials:
+        description: Trials per eval case
+        required: false
+        default: "1"
+        type: string
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check all SKILL.md files against skill-create schema
+        run: python3 plugins/agent-workflows/skills/skill-create/check-skill.py plugins/agent-workflows/skills/*/SKILL.md
+
+      - name: Check skill citations
+        run: sh scripts/check-names.sh
+
+      - name: Check DOCS-MAP.md structure and unfilled fields
+        run: |
+          out=$(python3 plugins/agent-workflows/skills/doc-audit/map-docs.py)
+          printf '%s\n' "$out"
+          printf '%s\n' "$out" | grep -q '^- unfilled: none$'
+          printf '%s\n' "$out" | grep -q '^- appended: none$'
+
+      - name: Validate skill eval fixtures (dry-run)
+        run: python3 scripts/run-skill-evals.py evals/skill-review/evals.json --priority all --dry-run
+
+  skill-evals:
+    needs: static-checks
+    runs-on: self-hosted
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'push' ||
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository)
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate Antigravity plugin manifest
+        run: agy plugin validate ./plugins/agent-workflows
+
+      - name: Run workspace-scoped agy skill evals
+        run: |
+          PRIORITY="${{ github.event.inputs.priority || 'core' }}"
+          TRIALS="${{ github.event.inputs.trials || '1' }}"
+          python3 scripts/run-skill-evals.py evals/skill-review/evals.json \
+            --priority "$PRIORITY" \
+            --trials "$TRIALS" \
+            --out-dir eval-results
+
+      - name: Upload eval results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: skill-eval-results
+          path: eval-results/
