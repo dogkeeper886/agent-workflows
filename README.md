@@ -71,12 +71,15 @@ agent to a task drifts too, because the agent writes it by its own ideas, and th
 grows with every edit. These skills hold a comment and a skill to a short list of steps a
 person can review.
 
-![Against drift: comments and skills drift when the agent works by its own ideas, and comment-marker-review and skill-schema-apply hold them to a short list of steps](docs/diagrams/png/against-drift.png)
+![Against drift: comments and skills drift when the agent works by its own ideas, and comment-marker-review, skill-create and skill-review hold them to a short list of steps](docs/diagrams/png/against-drift.png)
 
 - `comment-marker-review` rewrites a config file's comments as each value's options
   or range, so you change a value without reading the program behind it.
-- `skill-schema-apply` keeps a skill to a name, one description and a list of steps, so you
-  review it in one read.
+- `skill-create` keeps a skill to a name, one description and a flat numbered list of steps,
+  checked by `check-skill.py`, so you review it in one read.
+- `skill-review` checks a skill's structure with `skill-create`'s `check-skill.py`, finds
+  prompt-begging steps and recommends optional guards, so you decide which steps need a check
+  beyond the prompt.
 
 ### Reporting
 

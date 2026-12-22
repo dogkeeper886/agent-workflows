@@ -12,7 +12,8 @@
     - plugins/agent-workflows/skills/git-pr-open/SKILL.md
     - plugins/agent-workflows/skills/git-pr-merge/SKILL.md
     - plugins/agent-workflows/skills/request-align/SKILL.md
-    - plugins/agent-workflows/skills/skill-schema-apply/SKILL.md
+    - plugins/agent-workflows/skills/skill-create/SKILL.md
+    - plugins/agent-workflows/skills/skill-review/SKILL.md
     - docs/diagrams/png/against-drift.png
     - docs/diagrams/png/the-four-skills.png
 - path: plugins/agent-workflows/skills/comment-marker-review/SKILL.md
@@ -107,15 +108,25 @@
   - purpose: Skill that rewrites a document's phrasing for clarity while preserving claims and skipped blocks
   - stale when: the sentence-rewrite skill is removed from the plugin
   - drifts when these change: none
+- path: plugins/agent-workflows/skills/skill-create/SKILL.md
+  - purpose: Skill that creates a SKILL.md to the frontmatter, SCQA description and flat numbered list schema and validates it with check-skill.py
+  - stale when: the skill-create skill is removed from the plugin
+  - drifts when these change:
+    - plugins/agent-workflows/skills/skill-create/check-skill.py
+    - plugins/agent-workflows/skills/skill-name-propose/SKILL.md
+    - plugins/agent-workflows/skills/skill-review/SKILL.md
 - path: plugins/agent-workflows/skills/skill-name-propose/SKILL.md
   - purpose: Skill that evaluates or proposes a target-verb name for a skill and renames it across citations
   - stale when: the skill-name-propose skill is removed from the plugin
   - drifts when these change: none
-- path: plugins/agent-workflows/skills/skill-schema-apply/SKILL.md
-  - purpose: Skill that enforces the frontmatter, SCQA description and step-list schema on SKILL.md files
-  - stale when: the skill-schema-apply skill is removed from the plugin
+- path: plugins/agent-workflows/skills/skill-review/SKILL.md
+  - purpose: Skill that checks a SKILL.md with skill-create's check-skill.py, spots prompt-begging steps and recommends optional guards
+  - stale when: the skill-review skill is removed from the plugin
   - drifts when these change:
-    - plugins/agent-workflows/skills/skill-name-propose/SKILL.md
+    - plugins/agent-workflows/skills/request-align/SKILL.md
+    - plugins/agent-workflows/skills/response-revise/SKILL.md
+    - plugins/agent-workflows/skills/skill-create/SKILL.md
+    - plugins/agent-workflows/skills/skill-create/check-skill.py
 - path: plugins/agent-workflows/skills/test-case-design/SKILL.md
   - purpose: Skill that turns a repo's code into a user-session decision tree and test suite design
   - stale when: the test-case-design skill is removed from the plugin
