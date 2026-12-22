@@ -20,8 +20,13 @@ on:
         type: string
 
 jobs:
-  static-checks:
-    runs-on: ubuntu-latest
+  ci:
+    runs-on: self-hosted
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'push' ||
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository)
     steps:
       - uses: actions/checkout@v4
 
@@ -40,17 +45,6 @@ jobs:
 
       - name: Validate skill eval fixtures (dry-run)
         run: python3 scripts/run-skill-evals.py evals/skill-review/evals.json --priority all --dry-run
-
-  skill-evals:
-    needs: static-checks
-    runs-on: self-hosted
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      github.event_name == 'push' ||
-      (github.event_name == 'pull_request' &&
-       github.event.pull_request.head.repo.full_name == github.repository)
-    steps:
-      - uses: actions/checkout@v4
 
       - name: Validate Antigravity plugin manifest
         run: agy plugin validate ./plugins/agent-workflows
