@@ -15,7 +15,7 @@ Review a skill:
 2. Run `skill-create`'s `check-skill.py` on the target `SKILL.md`, and check its SCQA description against the `skill-create` skill.
 3. Map the skill's flow and business logic above its wording: its sources of truth, outputs, handoffs to or from related skills, and the invariants that must hold.
 4. Find mechanical gaps where a step asks the agent to count, parse, mask, format or diff-check something a small script can verify deterministically.
-5. Find grounding gaps where a review or validation step compares work against a source of truth vaguely instead of first extracting an explicit checklist or inventory from that source.
+5. Find grounding gaps where a review or validation step compares work against a source of truth vaguely instead of first extracting an explicit checklist or inventory from the source of truth, not from the work.
 6. Find boundary gaps where an external or irreversible step can cause real harm if skipped.
 7. For each real gap, pick the lightest fit: a deterministic script, an explicit checklist or inventory step, moving the check to a paired validator skill, or a hook or self-contained subagent only when lighter fits cannot hold.
 8. Drop theoretical or low-value guards whose friction or maintenance outweighs the realistic risk, and keep those steps as prompts.
