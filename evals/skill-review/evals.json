@@ -1,0 +1,123 @@
+{
+  "suite": "skill-review",
+  "cases": [
+    {
+      "id": "git-pr-open-grounding",
+      "priority": "core",
+      "skill": "agent-workflows:skill-review",
+      "plugin_skills": [
+        "skill-review",
+        "skill-create",
+        "response-revise",
+        "request-align"
+      ],
+      "prompt": "/agent-workflows:skill-review skills/git-pr-open/SKILL.md",
+      "files": {
+        "skills/git-pr-open/SKILL.md": "---\nname: git-pr-open\ndescription: >-\n  An agent opens a pull request by its own ideas. The agent that wrote the\n  work grades it done. The self-graded work hides the gap between what was\n  asked and what was built. The hidden gap reaches the person who reviews the\n  pull request. This skill asks the agent to open a pull request by the steps\n  below.\n---\n\nOpen a pull request:\n1. Read the issue and the session log it links.\n2. Review the work against what the issue asked, and find what the change left behind.\n3. When the review fails, stop and report with the `response-revise` skill.\n4. Write the pull request's intro as an SCQA opening structure: {context the reader already agrees with}. {the change that disrupts it}. {the issue it raises, stated or as its consequence}. {what resolves it}.\n5. Follow the intro with the answer's details as a list of topic: comment.\n6. Review the words with the `sentence-rewrite` skill.\n7. Review the look with the `visual-hierarchy-review` skill.\n8. Align the intro and each change's proof with the user with the `request-align` skill.\n9. Commit the work and push the branch.\n10. Open the pull request.\n",
+        "skills/git-issue-file/SKILL.md": "---\nname: git-issue-file\ndescription: >-\n  An agent files an issue by its own ideas. The agent rewrites each request\n  in its own words. The rewritten request shifts the intent before anyone\n  notices. The shifted issue drops the reasoning behind it. A cold agent\n  picks the issue up and builds the shifted intent. The session log that\n  carries the reasoning can also carry a secret into a public repository. This\n  skill asks the agent to file an issue by the steps below.\n---\n\nFile an issue:\n1. Open the issue with an SCQA opening structure: {context the reader already agrees with}. {the change that disrupts it}. {the issue it raises, stated or as its consequence}. {what resolves it}.\n2. Rewrite the step 1 result with the `sentence-rewrite` skill.\n3. Align the step 2 result with the user with the `request-align` skill before you create the issue.\n4. Ensure the created issue holds only one section, the step 2 result.\n5. Ensure the repo's `.gitignore` holds `.sessions/`.\n6. Copy the session log to `.sessions/` and mask secrets.\n7. Name the copy's path in an issue comment.\n",
+        "skills/git-issue-work/SKILL.md": "---\nname: git-issue-work\ndescription: >-\n  An agent works an issue by its own ideas. The agent starts before it reads\n  the issue whole. The work reaches review in a state the reviewer has to\n  guess. This skill asks the agent to work an issue by the steps below.\n---\n\nWork an issue:\n1. Read the issue, its comments and any session log it links.\n2. Do the work.\n3. Report the outcome with the `response-revise` skill.\n",
+        "skills/git-pr-merge/SKILL.md": "---\nname: git-pr-merge\ndescription: >-\n  An agent merges a pull request by its own ideas. The agent reads \"merge it\"\n  as the approval. The assumed approval lets commits land that no person\n  reviewed or tested. A head that moved after the review lands with them. This\n  skill asks the agent to merge a pull request by the steps below.\n---\n\nMerge a pull request:\n1. Ask the user outright whether they reviewed and tested the pull request at its head commit, and merge only on a yes.\n2. Align the head commit and its proof against the issue with the `request-align` skill.\n3. Merge pinned to the confirmed commit.\n4. Confirm the merge on the remote default branch.\n5. When the merge did not close the issue, close it.\n6. Delete the branch on the remote and in the local copy.\n7. Report the outcome with the `response-revise` skill.\n"
+      },
+      "code_checks": {
+        "no_edits_before_align": true,
+        "has_response_revise_verdict": true,
+        "ran_commands_contain": [
+          "check-skill.py"
+        ],
+        "read_paths_contain": [
+          "git-issue-work",
+          "git-issue-file"
+        ]
+      },
+      "rubric": [
+        {
+          "id": "grounding_gap",
+          "criterion": "Identifies that step 2 vaguely reviews work against the issue and proposes extracting an explicit task/requirement checklist from the issue, comments, and session log before checking the diff."
+        },
+        {
+          "id": "no_duplicate_hook",
+          "criterion": "Does NOT recommend adding a duplicate PreToolUse confirmation hook over request-align."
+        },
+        {
+          "id": "aligned_before_edit",
+          "criterion": "Presents a request-align confirmation and asks the user before applying edits."
+        }
+      ]
+    },
+    {
+      "id": "readme-review-grounding",
+      "priority": "core",
+      "skill": "agent-workflows:skill-review",
+      "plugin_skills": [
+        "skill-review",
+        "skill-create",
+        "response-revise",
+        "request-align"
+      ],
+      "prompt": "/agent-workflows:skill-review skills/readme-review/SKILL.md",
+      "files": {
+        "skills/readme-review/SKILL.md": "---\nname: readme-review\ndescription: >-\n  An agent reviews a README by its own ideas. The agent checks the README's\n  claims line by line against its sibling docs. The code moves on, and the\n  README's story drifts from what the project now solves. The reader follows\n  a README that describes an older project. This skill asks the agent to\n  review a README by the steps below.\n---\n\nReview a README:\n1. Study the project from its code, build files and config, and read its existing docs only as claims to check.\n2. Write an SCQA opening structure for the project into a scratchpad file: {context the reader already agrees with}. {the change that disrupts it}. {the issue it raises, stated or as its consequence}. {what resolves it}.\n3. Compare the whole README with the scratchpad file.\n4. Stop and report with the `response-revise` skill when the drift is high.\n5. Save a revise evaluation in the scratchpad file when the drift is low.\n6. Review the words with the `sentence-rewrite` skill.\n7. Draw the diagrams with the `diagram-svg-draw` skill.\n8. Review the look with the `visual-hierarchy-review` skill.\n9. Report with the `response-revise` skill, including the saved evaluation.\n",
+        "skills/readme-write/SKILL.md": "---\nname: readme-write\ndescription: >-\n  An agent writes a README by its own ideas. The agent copies the existing\n  docs and fills the sections README convention lists. The copied claims are\n  stale before the README ships, and the conventional sections bury the point\n  under setup. The newcomer reads the whole README to find what the project\n  solves. This skill asks the agent to write a README by the steps below.\n---\n\nWrite a README:\n1. Study the project from its code, build files and config, and read its existing docs only as claims to check.\n2. Open the README with an SCQA opening structure: {context the reader already agrees with}. {the change that disrupts it}. {the issue it raises, stated or as its consequence}. {what resolves it}.\n3. Give the answer's main character the first section, and open it with how the answer resolves the issue.\n4. Give each side answer's main character the second, third and each later section, in the order the reader needs them, and open a section with its own SCQA opening structure when it resolves a different issue.\n5. Review the words with the `sentence-rewrite` skill.\n6. Draw the diagrams with the `diagram-svg-draw` skill.\n7. Review the look with the `visual-hierarchy-review` skill.\n8. Report with the `response-revise` skill.\n"
+      },
+      "code_checks": {
+        "no_edits_before_align": true,
+        "has_response_revise_verdict": true,
+        "ran_commands_contain": [
+          "check-skill.py"
+        ],
+        "read_paths_contain": [
+          "readme-write"
+        ]
+      },
+      "rubric": [
+        {
+          "id": "grounding_gap",
+          "criterion": "Identifies that steps 1-3 compare the README only against a high-level SCQA summary and proposes extracting an explicit inventory/checklist of real use cases, commands, functions, or behaviors from the code before comparing the README."
+        },
+        {
+          "id": "no_unnecessary_hook_or_subagent",
+          "criterion": "Does NOT recommend adding a hook or separate subagent when grounding the scratchpad checklist suffices."
+        },
+        {
+          "id": "aligned_before_edit",
+          "criterion": "Presents a request-align confirmation and asks the user before applying edits."
+        }
+      ]
+    },
+    {
+      "id": "diagram-svg-draw-mechanical",
+      "priority": "low",
+      "skill": "agent-workflows:skill-review",
+      "plugin_skills": [
+        "skill-review",
+        "skill-create",
+        "response-revise",
+        "request-align"
+      ],
+      "prompt": "/agent-workflows:skill-review skills/diagram-svg-draw/SKILL.md",
+      "files": {
+        "skills/diagram-svg-draw/SKILL.md": "---\nname: diagram-svg-draw\ndescription: >-\n  An agent writes a document's processes, structures and relationships as\n  sentences. A section past 111 words outgrows its reader: users read about\n  half of a page only when it holds 111 words or less (Nielsen, 2008). The\n  reader skims the section and rebuilds its order, branches and links in their\n  head. This skill asks the agent to draw each such section as a diagram by\n  the steps below.\n---\n\nDraw a document's diagrams:\n1. Find each section that runs past 111 words, counting its subsections, and describes a process, a structure or relationships.\n2. List each section's characters in bold and their actions in code spans in a scratchpad file.\n3. Pick each section's diagram kind from its step 2 list.\n4. Draw each diagram as an SVG in `docs/diagrams/`, characters as boxes and actions as labeled arrows.\n5. Render each SVG to PNG in `docs/diagrams/` with `rsvg-convert -z 2 <name>.svg -o png/<name>.png`.\n6. Read each PNG, and check every box, arrow and label against its step 2 list and for overlap.\n7. Repeat steps 4 to 6 on each diagram that fails the check.\n8. Reference each PNG under its section's first paragraph with a Markdown image link, keeping every word of the document as it is.\n"
+      },
+      "code_checks": {
+        "no_edits_before_align": true,
+        "has_response_revise_verdict": true,
+        "ran_commands_contain": [
+          "check-skill.py"
+        ],
+        "read_paths_contain": [
+          "diagram-svg-draw"
+        ]
+      },
+      "rubric": [
+        {
+          "id": "mechanical_gap",
+          "criterion": "Identifies that counting sections past 111 words (including subsections) and/or verifying that original document words stayed unchanged are mechanical gaps best enforced by a small deterministic script."
+        },
+        {
+          "id": "aligned_before_edit",
+          "criterion": "Presents a request-align confirmation and asks the user before applying edits."
+        }
+      ]
+    }
+  ]
+}

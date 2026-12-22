@@ -3,3 +3,6 @@
 
 # Session logs stay on this machine
 .sessions/
+
+# Local skill eval run artifacts
+eval-results/
