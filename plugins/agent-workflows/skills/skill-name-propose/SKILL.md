@@ -31,3 +31,4 @@ Propose a skill's name:
 18. Rename each folder with `git mv` on the user's OK.
 19. Match the skill's header to its verb.
 20. Correct each citation, shortened forms included, and leave history as it is.
+21. Run `scripts/check-names.sh` from the repo root when the repo has one, and fix every unresolved citation it reports.

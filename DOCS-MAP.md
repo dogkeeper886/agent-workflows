@@ -19,7 +19,8 @@
 - path: plugins/agent-workflows/skills/comment-marker-review/SKILL.md
   - purpose: Skill that rewrites a config file's comments as each changeable value's options or range
   - stale when: the comment-marker-review skill is removed from the plugin
-  - drifts when these change: none
+  - drifts when these change:
+    - plugins/agent-workflows/skills/doc-audit/check-conf.py
 - path: plugins/agent-workflows/skills/diagram-ascii-draw/SKILL.md
   - purpose: Skill that redraws the previous response as ASCII diagrams
   - stale when: the diagram-ascii-draw skill is removed from the plugin
@@ -28,7 +29,8 @@
 - path: plugins/agent-workflows/skills/diagram-svg-draw/SKILL.md
   - purpose: Skill that draws sections past 111 words about processes, structures or relationships as SVGs and PNGs
   - stale when: the diagram-svg-draw skill is removed from the plugin
-  - drifts when these change: none
+  - drifts when these change:
+    - plugins/agent-workflows/skills/diagram-svg-draw/check-sections.py
 - path: plugins/agent-workflows/skills/doc-audit/DOCS-MAP.template.md
   - purpose: Template defining the entry schema and fields enforced by map-docs.py for DOCS-MAP.md
   - stale when: map-docs.py stops reading DOCS-MAP.template.md
@@ -48,6 +50,7 @@
   - purpose: Skill that files an SCQA issue, aligns it with the user and copies the masked Antigravity session log to .sessions/
   - stale when: the git-issue-file skill is removed from the plugin
   - drifts when these change:
+    - plugins/agent-workflows/skills/git-issue-file/copy-session-log.py
     - plugins/agent-workflows/skills/request-align/SKILL.md
     - plugins/agent-workflows/skills/sentence-rewrite/SKILL.md
 - path: plugins/agent-workflows/skills/git-issue-work/SKILL.md
@@ -73,6 +76,7 @@
   - purpose: Skill that writes SCQA release notes from changes since the previous tag and publishes on user approval
   - stale when: the git-release-notes-write skill is removed from the plugin
   - drifts when these change:
+    - plugins/agent-workflows/skills/request-align/SKILL.md
     - plugins/agent-workflows/skills/response-revise/SKILL.md
     - plugins/agent-workflows/skills/sentence-rewrite/SKILL.md
     - plugins/agent-workflows/skills/visual-hierarchy-review/SKILL.md
@@ -118,9 +122,10 @@
 - path: plugins/agent-workflows/skills/skill-name-propose/SKILL.md
   - purpose: Skill that evaluates or proposes a target-verb name for a skill and renames it across citations
   - stale when: the skill-name-propose skill is removed from the plugin
-  - drifts when these change: none
+  - drifts when these change:
+    - scripts/check-names.sh
 - path: plugins/agent-workflows/skills/skill-review/SKILL.md
-  - purpose: Skill that checks a SKILL.md with skill-create's check-skill.py, spots prompt-begging steps and recommends optional guards
+  - purpose: Skill that checks a SKILL.md with skill-create's check-skill.py, reasons about its flow and related skills, finds real gaps and recommends the lightest fit
   - stale when: the skill-review skill is removed from the plugin
   - drifts when these change:
     - plugins/agent-workflows/skills/request-align/SKILL.md

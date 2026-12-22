@@ -16,6 +16,6 @@ Write release notes:
 5. End with the release's downloads and their checksums, when the release has any.
 6. Review the words with the `sentence-rewrite` skill.
 7. Review the look with the `visual-hierarchy-review` skill.
-8. Print the release notes in the session.
-9. Publish the release notes on the release only on the user's yes.
+8. Align the release notes with the user with the `request-align` skill before publishing.
+9. Publish the release notes on the release.
 10. Report with the `response-revise` skill.

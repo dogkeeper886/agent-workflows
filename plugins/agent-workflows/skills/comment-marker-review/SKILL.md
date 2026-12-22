@@ -20,3 +20,4 @@ Config comment review:
 7. Add each value a reader can change to the list.
 8. Put each value's options or range after it, read from the program that takes the value.
 9. Rewrite the config file comments as one comment per changeable value, holding its options or range.
+10. Run `doc-audit`'s `check-conf.py` on the config file when it is a `.conf` file, and fix every format error it reports until it passes.

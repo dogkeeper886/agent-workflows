@@ -77,9 +77,9 @@ person can review.
   or range, so you change a value without reading the program behind it.
 - `skill-create` keeps a skill to a name, one description and a flat numbered list of steps,
   checked by `check-skill.py`, so you review it in one read.
-- `skill-review` checks a skill's structure with `skill-create`'s `check-skill.py`, finds
-  prompt-begging steps and recommends optional guards, so you decide which steps need a check
-  beyond the prompt.
+- `skill-review` checks a skill's structure with `skill-create`'s `check-skill.py`, reasons
+  about its flow and related skills, and recommends the lightest fix for mechanical, grounding
+  or boundary gaps.
 
 ### Reporting
 
