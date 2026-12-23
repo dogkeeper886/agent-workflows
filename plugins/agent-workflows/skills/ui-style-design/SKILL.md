@@ -18,4 +18,4 @@ Design a UI's style:
 5. Separate elevated or interactive surfaces with subtle borders, a light top highlight and layered short and long shadows instead of heavy borders everywhere.
 6. Enforce grouping and optical balance on every view and control: keep inner spacing smaller than outer spacing and container padding, give horizontal text controls two to three times wider horizontal than vertical padding, equalize sibling row heights and card widths with flex or grid, and match nested border radius to padding.
 7. Style every interactive and data state explicitly: active or selected, hover, keyboard focus, disabled, loading, empty and error.
-8. Check text and control contrast across every enabled theme, especially muted labels and primary actions, and replace any ad-hoc hex or pixel values with the defined tokens.
+8. Check text and control contrast across every enabled theme against WCAG AA (4.5:1 for normal text and 3:1 for large text and UI controls), especially muted labels and primary actions, and replace any ad-hoc hex or pixel values in the views you style with the defined tokens.
