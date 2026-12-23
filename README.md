@@ -112,6 +112,14 @@ person can review.
   real data with vision and reports findings with `response-revise`, so broken visuals do
   not hide behind valid CSS.
 
+### Code structure
+
+- `code-structure-design` separates use cases and existing code by reason to change into
+  the lightest modular layout, names each boundary in plain words and software engineering
+  terms and confirms it in ASCII before coding.
+- `code-refactor` locks a behavior baseline and splits, decouples and separates config
+  from logic in small behavior-preserving steps, so cleanup does not break working code.
+
 ### Other
 
 - `request-align` aligns your request, the agent's understanding, the proof and the exact

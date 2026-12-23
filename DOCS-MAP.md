@@ -16,6 +16,18 @@
     - plugins/agent-workflows/skills/skill-review/SKILL.md
     - docs/diagrams/png/against-drift.png
     - docs/diagrams/png/the-four-skills.png
+- path: plugins/agent-workflows/skills/code-refactor/SKILL.md
+  - purpose: Skill that locks a behavior baseline and splits, decouples and separates config from logic in small behavior-preserving steps
+  - stale when: the code-refactor skill is removed from the plugin
+  - drifts when these change:
+    - plugins/agent-workflows/skills/code-structure-design/SKILL.md
+    - plugins/agent-workflows/skills/diagram-ascii-draw/SKILL.md
+    - plugins/agent-workflows/skills/response-revise/SKILL.md
+- path: plugins/agent-workflows/skills/code-structure-design/SKILL.md
+  - purpose: Skill that designs the lightest modular and pipeline boundaries from use cases and existing code and confirms them in ASCII before editing
+  - stale when: the code-structure-design skill is removed from the plugin
+  - drifts when these change:
+    - plugins/agent-workflows/skills/diagram-ascii-draw/SKILL.md
 - path: plugins/agent-workflows/skills/comment-marker-review/SKILL.md
   - purpose: Skill that rewrites a config file's comments as each changeable value's options or range
   - stale when: the comment-marker-review skill is removed from the plugin
