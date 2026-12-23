@@ -92,7 +92,7 @@ person can review.
 
 - `sentence-rewrite` puts each sentence's main character first, so you read a document
   once.
-- `visual-hierarchy-review` makes a document's point stand out and stand alone, so you find
+- `doc-visual-review` makes a document's point stand out and stand alone, so you find
   it at a glance.
 - `sentence-review` marks each sentence's subject, action, bloat, negatives, hidden
   actions, order and unstated links, rewrites them and checks each rewrite against the
@@ -100,6 +100,17 @@ person can review.
 - `diagram-svg-draw` draws each section past 111 words about a process, a structure
   or relationships as an SVG, and links its PNG under the section's first paragraph, so
   you see the shape before you read the words.
+
+### Web UI
+
+- `ui-flow-design` layers a UI's facts and actions from glance to detail and picks a
+  layout pattern that fits the app, so the glance surfaces problems and next actions first.
+- `ui-style-design` sets a small `rem` typography and spacing scale, an OKLCH or HSL
+  surface ladder, optical balance and interactive states before styling views, so the UI
+  stays calm and legible in every theme.
+- `ui-visual-review` inspects rendered 100%-scale screenshots across states, themes and
+  real data with vision and reports findings with `response-revise`, so broken visuals do
+  not hide behind valid CSS.
 
 ### Other
 
@@ -117,7 +128,5 @@ person can review.
 - `doc-audit` maps each Markdown and config file's purpose and what makes it stale or
   drift, then audits each against the repo, so you update or delete a stale file before
   the next agent follows it.
-- `visual-flow-design` layers a visual's facts from a glance to detail and folds what is
-  fine into counts, so the glance shows you only the problems.
 - `skill-name-propose` names a skill by its target, then its verb, so you find a skill by
   what it works on in a sorted list.

@@ -46,6 +46,11 @@
     - plugins/agent-workflows/skills/doc-audit/map-docs.py
     - plugins/agent-workflows/skills/comment-marker-review/SKILL.md
     - plugins/agent-workflows/skills/response-revise/SKILL.md
+- path: plugins/agent-workflows/skills/doc-visual-review/SKILL.md
+  - purpose: Skill that reviews a document's visual hierarchy and reports findings with response-revise
+  - stale when: the doc-visual-review skill is removed from the plugin
+  - drifts when these change:
+    - plugins/agent-workflows/skills/response-revise/SKILL.md
 - path: plugins/agent-workflows/skills/git-issue-file/SKILL.md
   - purpose: Skill that files an SCQA issue, aligns it with the user and copies the masked Antigravity session log to .sessions/
   - stale when: the git-issue-file skill is removed from the plugin
@@ -71,7 +76,7 @@
     - plugins/agent-workflows/skills/request-align/SKILL.md
     - plugins/agent-workflows/skills/response-revise/SKILL.md
     - plugins/agent-workflows/skills/sentence-rewrite/SKILL.md
-    - plugins/agent-workflows/skills/visual-hierarchy-review/SKILL.md
+    - plugins/agent-workflows/skills/doc-visual-review/SKILL.md
 - path: plugins/agent-workflows/skills/git-release-notes-write/SKILL.md
   - purpose: Skill that writes SCQA release notes from changes since the previous tag and publishes on user approval
   - stale when: the git-release-notes-write skill is removed from the plugin
@@ -79,7 +84,7 @@
     - plugins/agent-workflows/skills/request-align/SKILL.md
     - plugins/agent-workflows/skills/response-revise/SKILL.md
     - plugins/agent-workflows/skills/sentence-rewrite/SKILL.md
-    - plugins/agent-workflows/skills/visual-hierarchy-review/SKILL.md
+    - plugins/agent-workflows/skills/doc-visual-review/SKILL.md
 - path: plugins/agent-workflows/skills/readme-review/SKILL.md
   - purpose: Skill that reviews a repo's README against its code and reports or revises drift
   - stale when: the readme-review skill is removed from the plugin
@@ -87,7 +92,7 @@
     - plugins/agent-workflows/skills/diagram-svg-draw/SKILL.md
     - plugins/agent-workflows/skills/response-revise/SKILL.md
     - plugins/agent-workflows/skills/sentence-rewrite/SKILL.md
-    - plugins/agent-workflows/skills/visual-hierarchy-review/SKILL.md
+    - plugins/agent-workflows/skills/doc-visual-review/SKILL.md
 - path: plugins/agent-workflows/skills/readme-write/SKILL.md
   - purpose: Skill that writes a repo's README from its code using an SCQA opening and diagrams
   - stale when: the readme-write skill is removed from the plugin
@@ -95,7 +100,7 @@
     - plugins/agent-workflows/skills/diagram-svg-draw/SKILL.md
     - plugins/agent-workflows/skills/response-revise/SKILL.md
     - plugins/agent-workflows/skills/sentence-rewrite/SKILL.md
-    - plugins/agent-workflows/skills/visual-hierarchy-review/SKILL.md
+    - plugins/agent-workflows/skills/doc-visual-review/SKILL.md
 - path: plugins/agent-workflows/skills/request-align/SKILL.md
   - purpose: Skill that aligns the user's request, agent understanding, proof and exact output before publishing
   - stale when: the request-align skill is removed from the plugin
@@ -144,14 +149,17 @@
   - drifts when these change:
     - plugins/agent-workflows/skills/test-case-design/SKILL.md
     - plugins/agent-workflows/skills/test-case-design/draw_decision_tree.py
-- path: plugins/agent-workflows/skills/visual-flow-design/SKILL.md
-  - purpose: Skill that layers UI visual facts across glance, hover, click and filter views before implementation
-  - stale when: the visual-flow-design skill is removed from the plugin
+- path: plugins/agent-workflows/skills/ui-flow-design/SKILL.md
+  - purpose: Skill that layers a UI's facts and actions from glance to detail, picks a fitting layout pattern and confirms the flow in ASCII before implementation
+  - stale when: the ui-flow-design skill is removed from the plugin
   - drifts when these change:
     - plugins/agent-workflows/skills/diagram-ascii-draw/SKILL.md
-    - plugins/agent-workflows/skills/diagram-svg-draw/SKILL.md
-- path: plugins/agent-workflows/skills/visual-hierarchy-review/SKILL.md
-  - purpose: Skill that reviews a document's visual hierarchy and reports findings with response-revise
-  - stale when: the visual-hierarchy-review skill is removed from the plugin
+- path: plugins/agent-workflows/skills/ui-style-design/SKILL.md
+  - purpose: Skill that sets a UI's rem typography and spacing scale, OKLCH or HSL surface ladder, optical balance and interactive states while adapting to repo choices
+  - stale when: the ui-style-design skill is removed from the plugin
+  - drifts when these change: none
+- path: plugins/agent-workflows/skills/ui-visual-review/SKILL.md
+  - purpose: Skill that inspects rendered 100%-scale UI screenshots across states, themes and real data with vision and reports findings with response-revise
+  - stale when: the ui-visual-review skill is removed from the plugin
   - drifts when these change:
     - plugins/agent-workflows/skills/response-revise/SKILL.md

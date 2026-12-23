@@ -15,7 +15,7 @@ Write release notes:
 4. Open each section with the step 2 structure, written for its group of changes.
 5. End with the release's downloads and their checksums, when the release has any.
 6. Review the words with the `sentence-rewrite` skill.
-7. Review the look with the `visual-hierarchy-review` skill.
+7. Review the look with the `doc-visual-review` skill.
 8. Align the release notes with the user with the `request-align` skill before publishing.
 9. Publish the release notes on the release.
 10. Report with the `response-revise` skill.

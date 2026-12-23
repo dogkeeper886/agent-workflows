@@ -16,5 +16,5 @@ Review a README:
 5. Save a revise evaluation in the scratchpad file when the drift is low.
 6. Review the words with the `sentence-rewrite` skill.
 7. Draw the diagrams with the `diagram-svg-draw` skill.
-8. Review the look with the `visual-hierarchy-review` skill.
+8. Review the look with the `doc-visual-review` skill.
 9. Report with the `response-revise` skill, including the saved evaluation.
