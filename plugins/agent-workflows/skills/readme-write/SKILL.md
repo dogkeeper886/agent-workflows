@@ -15,5 +15,5 @@ Write a README:
 4. Give each side answer's main character the second, third and each later section, in the order the reader needs them, and open a section with its own SCQA opening structure when it resolves a different issue.
 5. Review the words with the `sentence-rewrite` skill.
 6. Draw the diagrams with the `diagram-svg-draw` skill.
-7. Review the look with the `visual-hierarchy-review` skill.
+7. Review the look with the `doc-visual-review` skill.
 8. Report with the `response-revise` skill.
