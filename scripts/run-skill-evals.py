@@ -153,7 +153,63 @@ def grade_code(trace_path, ws, root, case):
     return checks, response, meta
 
 
-def grade_rubric(trial_dir, case, timeout):
+def build_agy_settings(sandbox_mode, allow_commands=None):
+    settings = {"allowNonWorkspaceAccess": False}
+    if sandbox_mode == "container":
+        gemini_dir = os.path.expanduser("~/.gemini")
+        perms = {
+            "deny": [
+                f"read_file({gemini_dir})",
+                "read_url(*)",
+                "execute_url(*)",
+                "download_url(*)",
+                "mcp(*)",
+                "command(rm -rf)",
+                "command(sudo)",
+                "command(curl)",
+                "command(wget)",
+                "command(ssh)",
+                "command(scp)",
+                "command(nc)",
+            ]
+        }
+        if allow_commands:
+            perms["allow"] = list(allow_commands)
+        settings["permissions"] = perms
+    return json.dumps(settings)
+
+
+def build_agy_command(prompt, sandbox_mode, timeout, *, role):
+    cmd = ["agy", "-p", prompt]
+    if role == "grader":
+        cmd.append("--disable-slash-commands")
+        if sandbox_mode == "host":
+            cmd.append("--sandbox")
+        cmd.extend([
+            "--mode", "plan",
+            "--settings", build_agy_settings(sandbox_mode),
+            "--output-format", "json",
+            "--json-schema", GRADER_SCHEMA,
+            "--print-timeout", f"{timeout}s",
+        ])
+    elif role == "trial":
+        if sandbox_mode == "host":
+            cmd.extend(["--sandbox", "--mode", "auto"])
+            settings_json = build_agy_settings(sandbox_mode)
+        else:
+            cmd.extend(["--mode", "accept-edits"])
+            settings_json = build_agy_settings(sandbox_mode, allow_commands=["command(*)"])
+        cmd.extend([
+            "--settings", settings_json,
+            "--output-format", "stream-json",
+            "--print-timeout", f"{timeout}s",
+        ])
+    else:
+        raise ValueError(f"unknown role: {role}")
+    return cmd
+
+
+def grade_rubric(trial_dir, case, timeout, sandbox_mode="host"):
     rubric = case.get("rubric", [])
     if not rubric:
         return {"pass": True, "checks": []}
@@ -164,16 +220,7 @@ def grade_rubric(trial_dir, case, timeout):
         "Return one check object per criterion id and set pass=true only if every criterion passes.\n\n"
         + "\n".join(criteria_lines)
     )
-    cmd = [
-        "agy", "-p", prompt,
-        "--disable-slash-commands",
-        "--sandbox",
-        "--mode", "plan",
-        "--settings", '{"allowNonWorkspaceAccess": false}',
-        "--output-format", "json",
-        "--json-schema", GRADER_SCHEMA,
-        "--print-timeout", f"{timeout}s",
-    ]
+    cmd = build_agy_command(prompt, sandbox_mode, timeout, role="grader")
     r = subprocess.run(cmd, cwd=trial_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
     with open(os.path.join(trial_dir, "grade.json"), "w", encoding="utf-8") as f:
         f.write(r.stdout)
@@ -189,7 +236,7 @@ def grade_rubric(trial_dir, case, timeout):
     return structured
 
 
-def run_trial(root, case, trial_idx, out_dir, timeout, grader_timeout):
+def run_trial(root, case, trial_idx, out_dir, timeout, grader_timeout, sandbox_mode="host"):
     trial_dir = os.path.join(out_dir, case["id"], f"trial-{trial_idx}")
     os.makedirs(trial_dir, exist_ok=True)
     trace_path = os.path.join(trial_dir, "trace.jsonl")
@@ -198,14 +245,7 @@ def run_trial(root, case, trial_idx, out_dir, timeout, grader_timeout):
 
     with tempfile.TemporaryDirectory(prefix=f"agy-eval-{case['id']}-") as ws:
         stage_workspace(ws, root, case)
-        cmd = [
-            "agy", "-p", case["prompt"],
-            "--sandbox",
-            "--mode", "auto",
-            "--settings", '{"allowNonWorkspaceAccess": false}',
-            "--output-format", "stream-json",
-            "--print-timeout", f"{timeout}s",
-        ]
+        cmd = build_agy_command(case["prompt"], sandbox_mode, timeout, role="trial")
         r = subprocess.run(cmd, cwd=ws, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
         with open(trace_path, "w", encoding="utf-8") as f:
             f.write(r.stdout)
@@ -228,7 +268,7 @@ def run_trial(root, case, trial_idx, out_dir, timeout, grader_timeout):
             f.write(response)
 
     code_pass = all(code_checks.values())
-    rubric_res = grade_rubric(trial_dir, case, grader_timeout) if response.strip() else {"pass": False, "checks": []}
+    rubric_res = grade_rubric(trial_dir, case, grader_timeout, sandbox_mode=sandbox_mode) if response.strip() else {"pass": False, "checks": []}
     rubric_pass = bool(rubric_res.get("pass")) and all(c.get("pass") for c in rubric_res.get("checks", []))
 
     return {
@@ -269,6 +309,12 @@ def main():
     parser.add_argument("--out-dir", default="eval-results")
     parser.add_argument("--timeout", type=int, default=240)
     parser.add_argument("--grader-timeout", type=int, default=120)
+    parser.add_argument(
+        "--sandbox-mode",
+        choices=("host", "container"),
+        default="host",
+        help="Use host OS sandbox (--sandbox/--mode auto) or container mode (scoped permissions without nested bwrap)",
+    )
     parser.add_argument("--dry-run", action="store_true", help="Validate evals.json and workspace staging without running agy")
     args = parser.parse_args()
 
@@ -296,7 +342,7 @@ def main():
     results = []
     for case in selected:
         for t in range(1, args.trials + 1):
-            res = run_trial(root, case, t, args.out_dir, args.timeout, args.grader_timeout)
+            res = run_trial(root, case, t, args.out_dir, args.timeout, args.grader_timeout, sandbox_mode=args.sandbox_mode)
             results.append(res)
             meta = res.get("meta", {})
             status = "PASS" if res["pass"] else "FAIL"

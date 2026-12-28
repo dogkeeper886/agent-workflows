@@ -19,7 +19,7 @@ on:
 
 jobs:
   ci:
-    runs-on: self-hosted
+    runs-on: [self-hosted, agy-k3s]
     steps:
       - uses: actions/checkout@v4
 
@@ -49,6 +49,7 @@ jobs:
           python3 scripts/run-skill-evals.py evals/skill-review/evals.json \
             --priority "$PRIORITY" \
             --trials "$TRIALS" \
+            --sandbox-mode container \
             --out-dir eval-results
 
       - name: Upload eval results
